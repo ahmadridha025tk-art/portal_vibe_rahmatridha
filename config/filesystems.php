@@ -13,7 +13,18 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DISK', 'local'),
+    'default' => env('FILESYSTEM_DISK', 'public'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Media Filesystem Disk
+    |--------------------------------------------------------------------------
+    |
+    | Disk used for uploaded media (images). Defaults to FILESYSTEM_DISK so it
+    | can be switched (for example to s3) via environment configuration.
+    |
+    */
+    'media_disk' => env('FILESYSTEM_DISK', 'public'),
 
     /*
     |--------------------------------------------------------------------------

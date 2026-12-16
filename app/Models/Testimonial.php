@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Support\HasMediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Testimonial extends Model
 {
     use HasFactory;
+    use HasMediaUrl;
 
     /**
      * @var list<string>
@@ -30,5 +32,15 @@ class Testimonial extends Model
             'is_active' => 'boolean',
             'sort_order' => 'integer',
         ];
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
+    public function getPhotoUrlAttribute(): ?string
+    {
+        return $this->mediaUrl($this->photo_path);
     }
 }

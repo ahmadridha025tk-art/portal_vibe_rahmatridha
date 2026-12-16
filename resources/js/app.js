@@ -1,23 +1,39 @@
-import './bootstrap';
+﻿import './bootstrap';
 import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
 
-Alpine.data('heroSlider', (count = 1) => ({
-    active: 0,
-    count: Math.max(1, Number(count) || 1),
-
-    next() {
-        this.active = (this.active + 1) % this.count;
-    },
-
-    previous() {
-        this.active = (this.active - 1 + this.count) % this.count;
-    },
-
-    go(index) {
-        this.active = Number(index);
-    },
-}));
+document.addEventListener('alpine:init', () => {
+    Alpine.data('heroSlider', (count) => ({
+        active: 0,
+        total: count,
+        timer: null,
+        init() {
+            if (this.total > 1) this.start();
+        },
+        start() {
+            this.stop();
+            this.timer = setInterval(() => this.next(false), 5500);
+        },
+        stop() {
+            if (this.timer) {
+                clearInterval(this.timer);
+                this.timer = null;
+            }
+        },
+        next(restart = true) {
+            this.active = (this.active + 1) % this.total;
+            if (restart) this.start();
+        },
+        previous() {
+            this.active = (this.active - 1 + this.total) % this.total;
+            this.start();
+        },
+        go(index) {
+            this.active = index;
+            this.start();
+        },
+    }));
+});
 
 Alpine.start();
