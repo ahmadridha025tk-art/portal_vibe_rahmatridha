@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Achievement extends Model
+{
+    use HasFactory;
+
+    public const TYPE_PRESTASI = 'prestasi';
+    public const TYPE_KARYA = 'karya';
+
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'study_program_id',
+        'title',
+        'slug',
+        'student_name',
+        'type',
+        'level',
+        'year',
+        'description',
+        'image_path',
+        'is_active',
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'year' => 'integer',
+            'is_active' => 'boolean',
+        ];
+    }
+
+    public function studyProgram(): BelongsTo
+    {
+        return $this->belongsTo(StudyProgram::class);
+    }
+}
