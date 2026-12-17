@@ -16,7 +16,12 @@ class SiteLinkController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $items = SiteLink::query()
-            ->when($search !== '', fn ($q) => $q->whereLike('label', "%{$search}%")->orWhereLike('url', "%{$search}%"))
+            ->when($search !== '', function ($q) use ($search) {
+                $q->where(function ($inner) use ($search) {
+                    $inner->whereLike('label', "%{$search}%")
+                        ->orWhereLike('url', "%{$search}%");
+                });
+            })
             ->orderBy('sort_order')->orderBy('label')
             ->paginate(10)->withQueryString();
 

@@ -1,4 +1,4 @@
-@php
+﻿@php
     $links = $siteLinks ?? [];
 @endphp
 
@@ -8,7 +8,7 @@
             <div class="md:col-span-5 flex flex-col gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z"/></svg>
                     </div>
                     <span class="font-title text-title-lg">Politeknik Negeri Banjarmasin</span>
                 </div>
@@ -16,7 +16,7 @@
                     Jl. Brigjen H. Hasan Basri, Pangeran, Kec. Banjarmasin Utara, Kota Banjarmasin, Kalimantan Selatan 70123.
                 </p>
                 <p class="font-mono text-mono-sm text-light-inverse-on-surface">
-                    Telp: (0511) 3305052 • Email: info@poliban.ac.id
+                    Telp: (0511) 3305052 â€¢ Email: info@poliban.ac.id
                 </p>
             </div>
 
@@ -46,8 +46,9 @@
         </div>
 
         <div class="mt-10 pt-6 border-t border-light-outline flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span class="font-body text-body-sm">© 2026 Politeknik Negeri Banjarmasin. Hak cipta dilindungi.</span>
+            <span class="font-body text-body-sm">Â© 2026 Politeknik Negeri Banjarmasin. Hak cipta dilindungi.</span>
             <span class="font-label text-label-sm">Portal Informasi Publik &amp; CMS Institusi</span>
         </div>
     </div>
 </footer>
+

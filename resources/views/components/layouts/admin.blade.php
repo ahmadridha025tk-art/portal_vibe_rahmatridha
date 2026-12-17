@@ -1,4 +1,4 @@
-@props(['title' => 'Admin', 'heading' => 'Dashboard', 'subheading' => null])
+﻿@props(['title' => 'Admin', 'heading' => 'Dashboard', 'subheading' => null])
 @php
     $user = auth()->user();
     $nav = [
@@ -23,7 +23,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..600,0,0" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased" x-data="{ openSidebar: false }">
@@ -104,3 +103,4 @@
     </div>
 </body>
 </html>
+

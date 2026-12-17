@@ -19,7 +19,12 @@ class StudyProgramController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $items = StudyProgram::query()
-            ->when($search !== '', fn ($q) => $q->whereLike('name', "%{$search}%")->orWhereLike('level', "%{$search}%"))
+            ->when($search !== '', function ($q) use ($search) {
+                $q->where(function ($inner) use ($search) {
+                    $inner->whereLike('name', "%{$search}%")
+                        ->orWhereLike('level', "%{$search}%");
+                });
+            })
             ->orderBy('sort_order')->orderBy('name')
             ->paginate(10)->withQueryString();
 

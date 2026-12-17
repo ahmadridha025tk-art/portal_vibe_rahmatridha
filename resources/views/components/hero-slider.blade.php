@@ -1,4 +1,4 @@
-@props(['slides' => []])
+﻿@props(['slides' => []])
 
 @php
     $slideCount = max(count($slides), 1);
@@ -62,13 +62,13 @@
                 @click="previous()"
                 aria-label="Slide sebelumnya"
                 class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
         </button>
         <button type="button"
                 @click="next()"
                 aria-label="Slide berikutnya"
                 class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
         </button>
     </div>
 
@@ -83,3 +83,4 @@
         @endforeach
     </div>
 </div>
+
