@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -30,7 +31,11 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('login', function (Request $request) {
             $email = (string) $request->input('email', '');
 
-            return Limit::perMinute(5)->by(strtolower($email).'|'.$request->ip());
+            return Limit::perMinute(5)->by(strtolower($email) . '|' . $request->ip());
         });
+
+        if (app()->isProduction()) {
+            URL::forceScheme('https');
+        }
     }
 }
